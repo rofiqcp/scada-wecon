@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 50">
+  <defs>
+    <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10C5BD"/>
+      <stop offset="100%" stop-color="#0ea5a0"/>
+    </linearGradient>
+  </defs>
+  
+  <!-- Icon - Industrial gear/circuit -->
+  <g transform="translate(5, 5)">
+    <circle cx="20" cy="20" r="18" fill="none" stroke="url(#logoGradient)" stroke-width="2"/>
+    <circle cx="20" cy="20" r="8" fill="url(#logoGradient)"/>
+    <path d="M20 5 L20 10 M20 30 L20 35 M5 20 L10 20 M30 20 L35 20" stroke="url(#logoGradient)" stroke-width="2" stroke-linecap="round"/>
+    <path d="M31 9 L27 13 M9 31 L13 27 M31 31 L27 27 M9 9 L13 13" stroke="url(#logoGradient)" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  
+  <!-- Text -->
+  <text x="55" y="33" font-family="Avenir, Helvetica, Arial, sans-serif" font-size="24" font-weight="600" fill="#10C5BD">WECON</text>
+  <text x="130" y="33" font-family="Avenir, Helvetica, Arial, sans-serif" font-size="24" font-weight="300" fill="#606266">SCADA</text>
+</svg>

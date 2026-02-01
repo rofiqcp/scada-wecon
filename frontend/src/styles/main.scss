@@ -1,0 +1,420 @@
+// ============================================
+// SCADA WECON - Main Stylesheet
+// Industrial SCADA Design System
+// ============================================
+
+@use './variables.scss' as *;
+
+// ====== CSS Custom Properties ======
+:root {
+  // Primary Colors
+  --scada-primary: #{$scada-primary};
+  --scada-primary-light: #{$scada-primary-light};
+  --scada-primary-dark: #{$scada-primary-dark};
+  --scada-primary-rgb: #{$scada-primary-rgb};
+  
+  // Status Colors
+  --scada-success: #{$scada-success};
+  --scada-success-light: #{$scada-success-light};
+  --scada-warning: #{$scada-warning};
+  --scada-warning-light: #{$scada-warning-light};
+  --scada-danger: #{$scada-danger};
+  --scada-danger-light: #{$scada-danger-light};
+  --scada-info: #{$scada-info};
+  --scada-info-light: #{$scada-info-light};
+  
+  // Backgrounds
+  --scada-bg: #{$scada-bg};
+  --scada-bg-card: #{$scada-bg-card};
+  
+  // Text
+  --scada-text-primary: #{$scada-text-primary};
+  --scada-text-regular: #{$scada-text-regular};
+  --scada-text-secondary: #{$scada-text-secondary};
+  
+  // Borders
+  --scada-border: #{$scada-border};
+  --scada-border-light: #{$scada-border-light};
+  
+  // Layout
+  --sidebar-width: #{$sidebar-width};
+  --header-height: #{$header-height};
+}
+
+// ====== Reset & Base ======
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: $font-family;
+  font-size: $font-size-base;
+  color: $scada-text-primary;
+  background-color: $scada-bg;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+// ====== Scrollbar Styles ======
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: $scada-border-light;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: $scada-text-placeholder;
+  border-radius: 3px;
+  
+  &:hover {
+    background: $scada-text-secondary;
+  }
+}
+
+// ====== Typography ======
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 500;
+  color: $scada-text-primary;
+}
+
+h1 { font-size: $font-size-3xl; }
+h2 { font-size: $font-size-2xl; }
+h3 { font-size: $font-size-xl; }
+h4 { font-size: $font-size-lg; }
+h5 { font-size: $font-size-base; }
+h6 { font-size: $font-size-sm; }
+
+a {
+  color: $scada-primary;
+  text-decoration: none;
+  transition: color $transition-fast;
+  
+  &:hover {
+    color: $scada-primary-dark;
+  }
+}
+
+// ====== Card Styles ======
+.scada-card {
+  background: $scada-bg-card;
+  border-radius: $radius-base;
+  box-shadow: $shadow-card;
+  overflow: hidden;
+  transition: box-shadow $transition-base;
+  
+  &:hover {
+    box-shadow: $shadow-hover;
+  }
+  
+  &__header {
+    padding: 16px 20px;
+    border-bottom: 1px solid $scada-border-light;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    
+    .title {
+      font-size: $font-size-lg;
+      font-weight: 500;
+      color: $scada-text-primary;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      
+      &::before {
+        content: '';
+        width: 4px;
+        height: 16px;
+        background: $scada-primary;
+        border-radius: 2px;
+      }
+    }
+    
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+  }
+  
+  &__body {
+    padding: 20px;
+  }
+  
+  // Card with colored top bar
+  &--accent {
+    position: relative;
+    
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background: $card-gradient-cyan;
+      border-radius: $radius-base $radius-base 0 0;
+    }
+    
+    &.accent-green::before {
+      background: $card-gradient-green;
+    }
+    
+    &.accent-orange::before {
+      background: $card-gradient-orange;
+    }
+    
+    &.accent-red::before {
+      background: $card-gradient-red;
+    }
+  }
+}
+
+// ====== Monitor Card Styles ======
+.monitor-card {
+  background: $scada-bg-card;
+  border-radius: $radius-base;
+  padding: 20px;
+  position: relative;
+  box-shadow: $shadow-card;
+  
+  &__top-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 6px;
+    border-radius: $radius-base $radius-base 0 0;
+    
+    &.cyan { background: $card-gradient-cyan; }
+    &.green { background: $card-gradient-green; }
+    &.orange { background: $card-gradient-orange; }
+    &.red { background: $card-gradient-red; }
+  }
+  
+  &__icon {
+    width: 64px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: $radius-base;
+    margin-bottom: 12px;
+    
+    img, svg {
+      width: 48px;
+      height: 48px;
+    }
+  }
+  
+  &__stats {
+    display: grid;
+    gap: 12px;
+  }
+  
+  &__stat {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    
+    .label {
+      font-size: $font-size-sm;
+      color: $scada-text-secondary;
+    }
+    
+    .value {
+      font-size: $font-size-number;
+      font-weight: 600;
+      color: $scada-text-primary;
+      line-height: 1.2;
+    }
+  }
+}
+
+// ====== Alarm Animations ======
+.alarm-pulse {
+  animation: pulse-alarm $alarm-pulse-duration ease-in-out infinite;
+}
+
+.alarm-blink {
+  animation: blink-alarm $alarm-blink-duration ease-in-out infinite;
+}
+
+@keyframes pulse-alarm {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes blink-alarm {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+// ====== Status Indicators ======
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  
+  &.online { background-color: $scada-success; }
+  &.offline { background-color: $scada-text-secondary; }
+  &.alarm { 
+    background-color: $scada-danger;
+    animation: blink-alarm $alarm-blink-duration ease-in-out infinite;
+  }
+  &.warning { background-color: $scada-warning; }
+}
+
+// ====== Quick Entry Buttons ======
+.quick-entry {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  border-radius: $radius-base;
+  background: $scada-bg-light;
+  cursor: pointer;
+  transition: all $transition-base;
+  
+  &:hover {
+    background: $scada-primary-light;
+    transform: translateY(-2px);
+    box-shadow: $shadow-hover;
+    
+    .icon {
+      color: white;
+    }
+    
+    .label {
+      color: white;
+    }
+  }
+  
+  .icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: $scada-primary;
+    font-size: 24px;
+    margin-bottom: 8px;
+  }
+  
+  .label {
+    font-size: $font-size-sm;
+    color: $scada-text-regular;
+  }
+}
+
+// ====== Alarm List ======
+.alarm-list {
+  &__item {
+    display: flex;
+    align-items: flex-start;
+    padding: 12px 0;
+    border-bottom: 1px solid $scada-border-light;
+    
+    &:last-child {
+      border-bottom: none;
+    }
+    
+    .indicator {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-right: 12px;
+      margin-top: 6px;
+      flex-shrink: 0;
+      
+      &.high {
+        background-color: $scada-danger;
+        animation: blink-alarm $alarm-blink-duration ease-in-out infinite;
+      }
+      
+      &.medium {
+        background-color: $scada-warning;
+      }
+      
+      &.low {
+        background-color: $scada-info;
+      }
+    }
+    
+    .content {
+      flex: 1;
+      min-width: 0;
+      
+      .time {
+        font-size: $font-size-sm;
+        color: $scada-text-secondary;
+        margin-bottom: 4px;
+      }
+      
+      .message {
+        font-size: $font-size-base;
+        color: $scada-text-primary;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+    }
+  }
+}
+
+// ====== Utilities ======
+.text-primary { color: $scada-primary !important; }
+.text-success { color: $scada-success !important; }
+.text-warning { color: $scada-warning !important; }
+.text-danger { color: $scada-danger !important; }
+.text-info { color: $scada-info !important; }
+.text-secondary { color: $scada-text-secondary !important; }
+
+.bg-primary { background-color: $scada-primary !important; }
+.bg-success { background-color: $scada-success !important; }
+.bg-warning { background-color: $scada-warning !important; }
+.bg-danger { background-color: $scada-danger !important; }
+
+// ====== Responsive Utilities ======
+@media (max-width: $breakpoint-lg) {
+  :root {
+    --sidebar-width: #{$sidebar-collapsed-width};
+  }
+}
+
+// ====== Element Plus Overrides ======
+.el-menu {
+  border-right: none !important;
+}
+
+.el-menu-item.is-active {
+  border-left: 5px solid $scada-primary !important;
+  background-color: transparent !important;
+}

@@ -1,0 +1,111 @@
+// ============================================
+// SCADA WECON - SCSS Variables
+// Industrial SCADA Color System
+// Based on V-NET2.0 Design System
+// ============================================
+
+// ====== Primary Colors ======
+$scada-primary: #10C5BD;
+$scada-primary-light: #33D4CD;
+$scada-primary-dark: #0EA69F;
+$scada-primary-rgb: 16, 197, 189;
+
+// ====== Sidebar Colors ======
+$scada-sidebar: #1B2023;
+$scada-sidebar-hover: #263238;
+$scada-sidebar-active: #10C5BD;
+$scada-sidebar-text: #F4F4F5;
+$scada-sidebar-text-secondary: #BFCBD9;
+
+// ====== Status Colors ======
+$scada-success: #67C23A;
+$scada-success-light: #E1F3D8;
+$scada-success-rgb: 103, 194, 58;
+
+$scada-warning: #E6A23C;
+$scada-warning-light: #FAECD8;
+$scada-warning-rgb: 230, 162, 60;
+
+$scada-danger: #F56C6C;
+$scada-danger-light: #FDE2E2;
+$scada-danger-rgb: 245, 108, 108;
+
+$scada-info: #409EFF;
+$scada-info-light: #D9ECFF;
+$scada-info-rgb: 64, 158, 255;
+
+// ====== Background Colors ======
+$scada-bg: #F5F7FA;
+$scada-bg-card: #FFFFFF;
+$scada-bg-hover: #F5F7FA;
+$scada-bg-light: #FAFAFA;
+
+// ====== Text Colors ======
+$scada-text-primary: #303133;
+$scada-text-regular: #606266;
+$scada-text-secondary: #909399;
+$scada-text-placeholder: #C0C4CC;
+
+// ====== Border Colors ======
+$scada-border: #EBEEF5;
+$scada-border-light: #F2F6FC;
+$scada-border-dark: #DCDFE6;
+
+// ====== Card Top Bar Gradients ======
+$card-gradient-cyan: linear-gradient(90deg, #10C5BD 0%, #1DE9B6 100%);
+$card-gradient-green: linear-gradient(90deg, #67C23A 0%, #85CE61 100%);
+$card-gradient-orange: linear-gradient(90deg, #E6A23C 0%, #F7BA2A 100%);
+$card-gradient-red: linear-gradient(90deg, #F56C6C 0%, #FF8A80 100%);
+
+// ====== Layout Dimensions ======
+$sidebar-width: 220px;
+$sidebar-collapsed-width: 64px;
+$header-height: 51px;
+$card-gap: 16px;
+$content-padding: 20px;
+
+// ====== Typography ======
+$font-family: 'Avenir', 'Helvetica Neue', Arial, Helvetica, sans-serif;
+$font-size-xs: 12px;
+$font-size-sm: 13px;
+$font-size-base: 14px;
+$font-size-lg: 16px;
+$font-size-xl: 18px;
+$font-size-2xl: 20px;
+$font-size-3xl: 24px;
+$font-size-number: 32px;
+$font-size-big-number: 48px;
+
+// ====== Shadows ======
+$shadow-card: 0 2px 12px 0 rgba(0, 0, 0, 0.1);
+$shadow-popup: 0 2px 12px rgba(0, 0, 0, 0.12);
+$shadow-panel: 0 0 15px rgba(0, 0, 0, 0.05);
+$shadow-hover: 0 4px 20px rgba(0, 0, 0, 0.12);
+
+// ====== Border Radius ======
+$radius-sm: 4px;
+$radius-base: 8px;
+$radius-lg: 12px;
+
+// ====== Transitions ======
+$transition-fast: 0.15s ease;
+$transition-base: 0.3s ease;
+$transition-slow: 0.5s ease;
+
+// ====== Z-Index Layers ======
+$z-sidebar: 1000;
+$z-header: 1001;
+$z-popup: 2000;
+$z-tooltip: 3000;
+$z-loading: 4000;
+
+// ====== Alarm Animation ======
+$alarm-pulse-duration: 1s;
+$alarm-blink-duration: 0.5s;
+
+// ====== Breakpoints ======
+$breakpoint-xs: 480px;
+$breakpoint-sm: 768px;
+$breakpoint-md: 1024px;
+$breakpoint-lg: 1280px;
+$breakpoint-xl: 1920px;

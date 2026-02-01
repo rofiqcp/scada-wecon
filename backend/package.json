@@ -1,0 +1,28 @@
+{
+  "name": "scada-wecon-backend",
+  "version": "1.0.0",
+  "description": "SCADA WECON Backend - MQTT/REST API Server for WECON V-Box",
+  "main": "src/server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node test/test.js"
+  },
+  "dependencies": {
+    "aedes": "^0.51.0",
+    "bcryptjs": "^2.4.3",
+    "better-sqlite3": "^9.4.3",
+    "cors": "^2.8.5",
+    "dayjs": "^1.11.10",
+    "dotenv": "^16.4.1",
+    "express": "^4.18.2",
+    "jsonwebtoken": "^9.0.2",
+    "mqtt": "^5.3.5",
+    "uuid": "^9.0.1",
+    "ws": "^8.16.0"
+  },
+  "keywords": ["scada", "wecon", "mqtt", "iot", "plc"],
+  "author": "WECON SCADA Team",
+  "license": "MIT"
+}
